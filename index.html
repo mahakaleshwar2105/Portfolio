@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahakaleshwar Pandurang Gaikwad — Computer Science Student & Aspiring Developer</title>
+  <meta name="description" content="Portfolio of Mahakaleshwar Pandurang Gaikwad — Computer Science student, aspiring software developer, and technology enthusiast building meaningful digital experiences." />
+  <meta name="theme-color" content="#101113" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101113'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Manrope,sans-serif' font-weight='700' font-size='26' fill='%23C5A875'%3EMG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#101113',
+            graphite: '#1A1B1E',
+            champagne: '#C5A875',
+            'champagne-soft': '#D7C29B',
+            ivory: '#F5F2EB',
+            silver: '#92918D',
+            slate: '#303136',
+          },
+          fontFamily: {
+            manrope: ['Manrope', 'system-ui', 'sans-serif'],
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: { widest: '0.2em' },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #101113;
+      color: #F5F2EB;
+      font-family: 'Manrope', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(197,168,117,0.08), transparent 60%);
+    }
+    ::selection { background: rgba(197,168,117,0.3); color: #F5F2EB; }
+    h1,h2,h3,h4 { font-family: 'Manrope', sans-serif; letter-spacing: -0.02em; }
+    .container-x { max-width: 1152px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+    @media (min-width: 640px) { .container-x { padding-left: 2rem; padding-right: 2rem; } }
+    @media (min-width: 1024px) { .container-x { padding-left: 3rem; padding-right: 3rem; } }
+    .section-label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.25em; color: #C5A875; margin-bottom: 1rem; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border-radius: 9999px; background: #C5A875; padding: 0.875rem 1.75rem;
+      font-size: 0.875rem; font-weight: 600; color: #101113;
+      transition: all 0.3s; text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: #D7C29B;
+      box-shadow: 0 0 40px -10px rgba(197,168,117,0.6);
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border-radius: 9999px; border: 1px solid #303136; padding: 0.875rem 1.75rem;
+      font-size: 0.875rem; font-weight: 500; color: #F5F2EB;
+      transition: all 0.3s; text-decoration: none;
+    }
+    .btn-ghost:hover { border-color: #C5A875; color: #C5A875; }
+    .card-surface {
+      border-radius: 1rem; border: 1px solid #303136;
+      background: rgba(26,27,30,0.7); transition: all 0.3s;
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #101113; }
+    ::-webkit-scrollbar-thumb { background: #303136; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C5A875; }
+    .animate-pulse-dot { animation: pulseDot 2s infinite; }
+    @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .nav-link { position: relative; font-size: 0.875rem; font-weight: 500; color: #92918D; transition: color 0.3s; text-decoration: none; }
+    .nav-link:hover { color: #F5F2EB; }
+    .nav-link.active { color: #C5A875; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -6px; height: 1px; width: 0; background: #C5A875; transition: width 0.3s; }
+    .nav-link.active::after { width: 100%; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* 3D viewer */
+    #glasses-viewer {
+      width: 100%;
+      height: 440px;
+      border-radius: 1rem;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle at 50% 40%, #1a1b1e 0%, #0c0d0f 100%);
+      border: 1px solid #303136;
+      cursor: grab;
+      touch-action: none;
+    }
+    #glasses-viewer:active { cursor: grabbing; }
+    #glasses-viewer canvas { display: block; }
+    .viewer-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: #92918D;
+      background: rgba(16,17,19,0.75);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      border: 1px solid #303136;
+      pointer-events: none;
+      z-index: 5;
+      white-space: nowrap;
+    }
+    .component-panel {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 280px;
+      max-width: calc(100% - 24px);
+      background: rgba(16,17,19,0.94);
+      border: 1px solid #C5A875;
+      border-radius: 12px;
+      padding: 14px 16px;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      transform: translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    .component-panel.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .component-panel h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #C5A875;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .component-panel .spec {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(197,168,117,0.15);
+      border: 1px solid rgba(197,168,117,0.4);
+      color: #D7C29B;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+    .component-panel p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #F5F2EB;
+    }
+    .component-panel .close-btn {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      color: #92918D;
+      font-size: 16px;
+      line-height: 1;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .component-panel .close-btn:hover { color: #C5A875; }
+    @media (max-width: 640px) {
+      #glasses-viewer { height: 360px; }
+      .component-panel { width: 230px; top: 8px; right: 8px; padding: 12px; }
+      .component-panel p { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <nav class="container-x flex items-center justify-between h-[72px]">
+      <a href="#home" class="flex items-center gap-3 group">
+        <span class="grid place-items-center h-9 w-9 rounded-lg border border-slate text-champagne text-sm font-bold group-hover:border-champagne transition-colors">MG</span>
+        <span class="hidden sm:block text-sm font-semibold tracking-wide text-ivory">
+          Mahakaleshwar <span class="text-silver">Gaikwad</span>
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home" class="nav-link" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#funding" class="nav-link" data-section="funding">Funding</a>
+        <a href="#education" class="nav-link" data-section="education">Education</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        <a href="#" onclick="downloadResume(event)" class="inline-flex items-center gap-2 rounded-full border border-champagne/50 px-5 py-2 text-xs font-semibold text-champagne hover:bg-champagne hover:text-obsidian transition-all duration-300">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Resume
+        </a>
+      </div>
+
+      <button id="mobileToggle" class="md:hidden text-ivory p-2 -mr-2" aria-label="Toggle menu" aria-expanded="false">
+        <svg id="menuIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="md:hidden overflow-hidden max-h-0 transition-all duration-500 bg-obsidian/95 backdrop-blur-xl">
+      <div class="container-x py-4 flex flex-col gap-1">
+        <a href="#home" class="mobile-link py-3 text-base font-medium border-b border-slate/40 text-ivory">Home</a>
+        <a href="#about" class="mobile-link py-3 text-base font-medium border-b border-slate/40 text-ivory">About</a>
+        <a href="#skills" class="mobile-link py-3 text-base font-medium border-b border-slate/40 text-ivory">Skills</a>
+        <a href="#projects" class="mobile-link py-3 text-base font-medium border-b border-slate/40 text-ivory">Projects</a>
+        <a href="#funding" class="mobile-link py-3 text-base font-medium border-b border-slate/40 text-ivory">Funding</a>
+        <a href="#education" class="mobile-link py-3 text-base font-medium border-b border-slate/40 text-ivory">Education</a>
+        <a href="#contact" class="mobile-link py-3 text-base font-medium text-ivory">Contact</a>
+        <a href="#" onclick="downloadResume(event)" class="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-champagne px-5 py-3 text-sm font-semibold text-obsidian">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+    <div class="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] rounded-full bg-champagne/5 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 left-0 h-[380px] w-[380px] rounded-full bg-champagne/5 blur-3xl"></div>
+
+    <div class="container-x grid lg:grid-cols-12 gap-14 items-center w-full">
+      <div class="lg:col-span-7">
+        <div class="reveal mb-6" style="transition-delay:0ms">
+          <span class="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-champagne">
+            <span class="h-1.5 w-1.5 rounded-full bg-champagne animate-pulse-dot"></span>
+            HELLO, I'M Mahakaleshwar Pandurang Gaikwad
+          </span>
+        </div>
+
+        <h1 class="reveal text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight" style="transition-delay:80ms">
+          Computer Science Student.<br />
+          <span class="text-champagne">Future Software Developer.</span>
+        </h1>
+
+        <p class="reveal mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-silver" style="transition-delay:160ms">
+          Passionate about technology, problem-solving, and crafting meaningful digital experiences. Exploring the intersection of creativity and code, one project at a time.
+        </p>
+
+        <div class="reveal mt-9 flex flex-wrap items-center gap-4" style="transition-delay:240ms">
+          <a href="#projects" class="btn-primary group">
+            View Projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#" onclick="downloadResume(event)" class="btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Resume
+          </a>
+        </div>
+
+        <div class="reveal mt-10 flex items-center gap-5" style="transition-delay:320ms">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-silver hover:text-champagne transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-silver hover:text-champagne transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="mailto:gaikwadmahakaleshwar777@gmail.com" aria-label="Email" class="text-silver hover:text-champagne transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <span class="h-4 w-px bg-slate"></span>
+          <span class="text-xs font-medium text-silver">Open to internships &amp; collaborations</span>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-5 relative" style="transition-delay:200ms">
+        <div class="relative mx-auto max-w-sm lg:max-w-none">
+          <div class="relative aspect-[4/5] rounded-2xl border border-slate bg-graphite overflow-hidden">
+            <img src="/portrait.jpg" alt="Portrait of Mahakaleshwar Pandurang Gaikwad" loading="eager" class="h-full w-full object-cover grayscale contrast-110" onerror="this.style.display='none'" />
+            <div class="absolute inset-0 grid place-items-center -z-10">
+              <span class="text-7xl font-bold text-champagne/30">MG</span>
+            </div>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"></div>
+          </div>
+          <div class="absolute -bottom-4 -right-4 h-24 w-24 rounded-2xl border border-champagne/40 -z-10"></div>
+          <div class="absolute -top-4 -left-4 h-16 w-16 rounded-2xl border border-champagne/25 -z-10"></div>
+          <div class="absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-slate bg-obsidian/80 backdrop-blur px-3.5 py-1.5 text-xs text-ivory">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Open to internships &amp; collaborations
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="relative py-24 sm:py-32 border-t border-slate/60">
+    <div class="container-x">
+      <div class="reveal grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <p class="section-label">01 — About</p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">A little about me.</h2>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-base sm:text-lg leading-relaxed text-silver first:text-ivory">
+            I am a B.Voc Computer Technology student who enjoys turning ideas into working technology. My interests sit at the intersection of software engineering, IoT, and assistive technology.
+          </p>
+          <p class="text-base sm:text-lg leading-relaxed text-silver">
+            As founder and team leader of Smart Vision Assist, I led the development of a smart-glasses prototype for visually impaired users — an effort that earned ₹1,00,000 in sanctioned university start-up funding.
+          </p>
+          <p class="text-base sm:text-lg leading-relaxed text-silver">
+            I care about clean code, thoughtful design, and building things that genuinely help people. I am currently deepening my skills in Python, Angular, and embedded systems.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-px bg-slate/70 rounded-2xl overflow-hidden mt-10">
+            <div class="bg-graphite p-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne mb-2">Education</p>
+              <p class="text-sm text-ivory leading-snug">B.Voc Computer Technology — Pursuing</p>
+            </div>
+            <div class="bg-graphite p-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne mb-2">Current Focus</p>
+              <p class="text-sm text-ivory leading-snug">Python · Angular · IoT</p>
+            </div>
+            <div class="bg-graphite p-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne mb-2">Areas of Interest</p>
+              <p class="text-sm text-ivory leading-snug">Assistive Tech, Web, Embedded Systems</p>
+            </div>
+            <div class="bg-graphite p-6">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne mb-2">Location</p>
+              <p class="text-sm text-ivory leading-snug">Latur, Maharashtra</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="relative py-24 sm:py-32 border-t border-slate/60">
+    <div class="container-x">
+      <div class="reveal">
+        <p class="section-label">02 — Skills</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-14">Tools I work with.</h2>
+      </div>
+      <div class="reveal grid sm:grid-cols-2 gap-5">
+        <div class="card-surface p-7 hover:border-champagne/50 group">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-champagne mb-5">Programming Languages</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">Python</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">Java</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">Kotlin</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">JavaScript</span>
+          </div>
+        </div>
+        <div class="card-surface p-7 hover:border-champagne/50 group">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-champagne mb-5">Web Development</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">HTML</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">CSS</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">JavaScript</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">Angular</span>
+          </div>
+        </div>
+        <div class="card-surface p-7 hover:border-champagne/50 group">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-champagne mb-5">Hardware &amp; IoT</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">ESP32-CAM</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">ESP32 DevKit</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">NVIDIA Jetson Nano</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">Snapdragon Chipset</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">GPS Sensor</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">Prototyping</span>
+          </div>
+        </div>
+        <div class="card-surface p-7 hover:border-champagne/50 group">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-champagne mb-5">Core Concepts</h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">Data Structures &amp; Algorithms</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">Object-Oriented Programming</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">DBMS</span>
+            <span class="rounded-full border border-slate bg-obsidian/60 px-4 py-1.5 text-sm text-ivory">Ethical Hacking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="relative py-24 sm:py-32 border-t border-slate/60">
+    <div class="container-x">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14">
+        <div>
+          <p class="section-label">03 — Projects</p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">Selected work.</h2>
+        </div>
+        <p class="max-w-sm text-sm text-silver leading-relaxed">A focused project I am actively building and developing.</p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Smart Vision Assist project card -->
+        <article class="reveal group card-surface overflow-hidden hover:border-champagne/50 transition-all duration-500">
+          <div class="grid md:grid-cols-12">
+            <div class="md:col-span-5 relative overflow-hidden bg-obsidian min-h-[220px]">
+              <img src="/projects/smart-vision.jpg" alt="Smart Vision Assist preview" loading="eager" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" onerror="this.style.display='none'" />
+              <div class="absolute inset-0 grid place-items-center -z-10">
+                <span class="text-xs uppercase tracking-[0.25em] text-silver/50">Smart Vision Assist</span>
+              </div>
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/40 to-transparent md:bg-gradient-to-l"></div>
+            </div>
+            <div class="md:col-span-7 p-7 sm:p-9 flex flex-col">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 class="text-xl sm:text-2xl font-bold text-ivory group-hover:text-champagne transition-colors">Smart Vision Assist</h3>
+                <span class="shrink-0 rounded-full border border-champagne/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-champagne">Featured</span>
+              </div>
+              <p class="text-sm sm:text-base leading-relaxed text-silver mb-6">
+                IoT-based navigation and emergency safety system for visually impaired people. Built with a 12MP camera, NVIDIA Jetson Nano, Snapdragon chipset, GPS sensor, and speaker — alerts the wearer to obstacles and announces surroundings.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-7">
+                <span class="rounded-md border border-slate bg-obsidian/60 px-2.5 py-1 text-xs text-silver">12MP Camera</span>
+                <span class="rounded-md border border-slate bg-obsidian/60 px-2.5 py-1 text-xs text-silver">NVIDIA Jetson Nano</span>
+                <span class="rounded-md border border-slate bg-obsidian/60 px-2.5 py-1 text-xs text-silver">Snapdragon Chipset</span>
+                <span class="rounded-md border border-slate bg-obsidian/60 px-2.5 py-1 text-xs text-silver">GPS Sensor</span>
+                <span class="rounded-md border border-slate bg-obsidian/60 px-2.5 py-1 text-xs text-silver">Speaker</span>
+                <span class="rounded-md border border-slate bg-obsidian/60 px-2.5 py-1 text-xs text-silver">IoT</span>
+                <span class="rounded-md border border-slate bg-obsidian/60 px-2.5 py-1 text-xs text-silver">Assistive Tech</span>
+              </div>
+              <div class="mt-auto flex items-center gap-5 pt-2">
+                <span class="inline-flex items-center gap-1.5 text-sm text-silver/60">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                  Coming soon
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-sm text-silver/60">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  In progress
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== 3D INTERACTIVE GLASSES VIEWER ===== -->
+        <div class="reveal card-surface p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-ivory">Interactive 3D Prototype</h3>
+              <p class="text-sm text-silver mt-1">Drag to rotate · Click a glowing component to learn more</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs text-champagne shrink-0">
+              <span class="h-1.5 w-1.5 rounded-full bg-champagne animate-pulse-dot"></span>
+              Live 3D
+            </span>
+          </div>
+
+          <div id="glasses-viewer">
+            <div id="component-panel" class="component-panel">
+              <button id="close-panel" class="close-btn" aria-label="Close">&times;</button>
+              <h4 id="panel-title">Component</h4>
+              <span id="panel-spec" class="spec">SPEC</span>
+              <p id="panel-desc">Description</p>
+            </div>
+            <div class="viewer-hint">Drag to rotate · Click on a component</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FUNDING / START-UP SECTION ============ -->
+  <section id="funding" class="relative py-24 sm:py-32 border-t border-slate/60">
+    <div class="container-x">
+      <div class="reveal">
+        <p class="section-label">04 — Start-up &amp; Business</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">Funded. Sanctioned. Building.</h2>
+      </div>
+
+      <div class="reveal mt-12 grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 card-surface p-8 sm:p-10 border-champagne/40 bg-gradient-to-br from-graphite to-obsidian">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne mb-4">Start-up Funding</p>
+          <div class="flex items-baseline gap-3 mb-4">
+            <span class="text-5xl sm:text-6xl font-bold text-ivory tracking-tight">₹1,00,000</span>
+            <span class="text-sm text-silver">sanctioned</span>
+          </div>
+          <p class="text-base sm:text-lg text-silver leading-relaxed mb-6">
+            Awarded under the Innovation and Start-up Promotion Scheme of
+            <span class="text-ivory font-medium">Swami Ramanand Teerth Marathwada University (SRTMUN)</span>, Nanded
+            for <span class="text-champagne">Smart Vision Assist</span> — an IoT-based assistive technology project.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-md border border-champagne/30 bg-champagne/5 px-3 py-1 text-xs text-champagne">Start-up Scheme</span>
+            <span class="rounded-md border border-champagne/30 bg-champagne/5 px-3 py-1 text-xs text-champagne">Innovation Grant</span>
+            <span class="rounded-md border border-champagne/30 bg-champagne/5 px-3 py-1 text-xs text-champagne">Assistive Tech</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="card-surface p-7">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne mb-3">Sanctioning Body</p>
+            <p class="text-base font-semibold text-ivory leading-snug mb-1">Swami Ramanand Teerth Marathwada University</p>
+            <p class="text-sm text-silver">SRTMUN, Nanded — Innovation and Start-up Promotion Scheme</p>
+          </div>
+          <div class="card-surface p-7">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne mb-3">Role</p>
+            <p class="text-base font-semibold text-ivory leading-snug mb-1">Founder &amp; Team Leader</p>
+            <p class="text-sm text-silver">Smart Vision Assist · Sep 2026 – present</p>
+          </div>
+          <div class="card-surface p-7">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne mb-3">Stage</p>
+            <p class="text-base font-semibold text-ivory leading-snug mb-1">Prototype → Development</p>
+            <p class="text-sm text-silver">Working with the university's start-up and business programme to develop it further</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education" class="relative py-24 sm:py-32 border-t border-slate/60">
+    <div class="container-x">
+      <div class="reveal">
+        <p class="section-label">05 — Education</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-14">My academic journey.</h2>
+      </div>
+
+      <div class="relative pl-8 sm:pl-10">
+        <div class="absolute left-[7px] sm:left-[9px] top-2 bottom-2 w-px bg-gradient-to-b from-champagne/60 via-slate to-transparent"></div>
+
+        <div class="space-y-12">
+          <div class="reveal relative">
+            <span class="absolute -left-8 sm:-left-10 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-champagne bg-obsidian"></span>
+            <div class="card-surface p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                <h3 class="text-lg sm:text-xl font-bold text-ivory">B.Voc — Computer Technology</h3>
+                <span class="text-xs font-medium uppercase tracking-widest text-champagne">5th Semester · Pursuing</span>
+              </div>
+              <p class="text-sm text-silver mb-3">Rajarshi Shahu Mahavidyalaya, Latur</p>
+              <p class="text-sm text-silver/80 mb-2"><span class="text-ivory/80">Coursework:</span> Python, Angular, IoT, DBMS, DSA</p>
+              <p class="text-sm text-silver/80"><span class="text-ivory/80">Achievement:</span> Founder &amp; Team Leader — Smart Vision Assist · ₹1,00,000 start-up funding from SRTMUN</p>
+            </div>
+          </div>
+
+          <div class="reveal relative" style="transition-delay:100ms">
+            <span class="absolute -left-8 sm:-left-10 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-champagne bg-obsidian"></span>
+            <div class="card-surface p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                <h3 class="text-lg sm:text-xl font-bold text-ivory">HSC — Science (Electronics)</h3>
+                <span class="text-xs font-medium uppercase tracking-widest text-champagne">Feb 2024</span>
+              </div>
+              <p class="text-sm text-silver mb-3">Maharashtra State Board, Latur Division</p>
+              <p class="text-sm text-silver/80 mb-2"><span class="text-ivory/80">Coursework:</span> Physics, Chemistry, Mathematics, Electronics</p>
+              <p class="text-sm text-silver/80"><span class="text-ivory/80">Achievement:</span> 47.50%</p>
+            </div>
+          </div>
+
+          <div class="reveal relative" style="transition-delay:200ms">
+            <span class="absolute -left-8 sm:-left-10 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-champagne bg-obsidian"></span>
+            <div class="card-surface p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                <h3 class="text-lg sm:text-xl font-bold text-ivory">SSC</h3>
+                <span class="text-xs font-medium uppercase tracking-widest text-champagne">Mar 2022</span>
+              </div>
+              <p class="text-sm text-silver mb-3">Maharashtra State Board, Latur Division</p>
+              <p class="text-sm text-silver/80"><span class="text-ivory/80">Achievement:</span> 75.60%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACHIEVEMENTS ============ -->
+  <section id="achievements" class="relative py-24 sm:py-32 border-t border-slate/60">
+    <div class="container-x">
+      <div class="reveal">
+        <p class="section-label">06 — Recognition</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-14">Certifications &amp; Achievements.</h2>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="card-surface p-7 hover:border-champagne/50 hover:-translate-y-1 transition-all duration-300">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C5A875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <h3 class="text-base font-semibold text-ivory leading-snug mb-2">₹1,00,000 Start-up Funding</h3>
+          <p class="text-sm text-silver leading-relaxed">Sanctioned by Swami Ramanand Teerth Marathwada University (SRTMUN) Innovation and Start-up Promotion Scheme, Nanded</p>
+        </div>
+        <div class="card-surface p-7 hover:border-champagne/50 hover:-translate-y-1 transition-all duration-300">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C5A875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <h3 class="text-base font-semibold text-ivory leading-snug mb-2">2nd Rank — Innovators' Arena</h3>
+          <p class="text-sm text-silver leading-relaxed">Prototype &amp; Software Demo, Mahila BCA Mahavidyalaya, Latur</p>
+        </div>
+        <div class="card-surface p-7 hover:border-champagne/50 hover:-translate-y-1 transition-all duration-300">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C5A875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <h3 class="text-base font-semibold text-ivory leading-snug mb-2">3rd Rank — GenZ Innovators Carnival</h3>
+          <p class="text-sm text-silver leading-relaxed">University level innovation competition</p>
+        </div>
+        <div class="card-surface p-7 hover:border-champagne/50 hover:-translate-y-1 transition-all duration-300">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C5A875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <h3 class="text-base font-semibold text-ivory leading-snug mb-2">Angular Certification</h3>
+          <p class="text-sm text-silver leading-relaxed">Professional certification in Angular framework</p>
+        </div>
+        <div class="card-surface p-7 hover:border-champagne/50 hover:-translate-y-1 transition-all duration-300">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C5A875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <h3 class="text-base font-semibold text-ivory leading-snug mb-2">Proofreading &amp; Editing — Grade A</h3>
+          <p class="text-sm text-silver leading-relaxed">30 hours (2 credits), PM-USHA sponsored, Dec 2025 – Jan 2026</p>
+        </div>
+        <div class="card-surface p-7 hover:border-champagne/50 hover:-translate-y-1 transition-all duration-300">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C5A875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <h3 class="text-base font-semibold text-ivory leading-snug mb-2">National Hackathon Presenter</h3>
+          <p class="text-sm text-silver leading-relaxed">RSM-Hackathon-S-26 — presented Blind Assist · SRTMUN Hackathon 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="relative py-24 sm:py-32 border-t border-slate/60">
+    <div class="container-x">
+      <div class="reveal text-center max-w-3xl mx-auto">
+        <p class="section-label">07 — Contact</p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+          Have an idea?<br />
+          <span class="text-champagne">Let's build something.</span>
+        </h2>
+        <p class="mt-6 text-base sm:text-lg text-silver leading-relaxed">
+          I'm always open to meaningful conversations, collaborations, and opportunities to learn and grow.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a href="mailto:gaikwadmahakaleshwar777@gmail.com" class="btn-primary group">
+            Get in Touch
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#" onclick="downloadResume(event)" class="btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Resume
+          </a>
+        </div>
+        <div class="mt-10 flex items-center justify-center gap-6">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-silver hover:text-champagne transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-silver hover:text-champagne transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="mailto:gaikwadmahakaleshwar777@gmail.com" aria-label="Email" class="text-silver hover:text-champagne transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-slate/60 py-10">
+    <div class="container-x flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="grid place-items-center h-9 w-9 rounded-lg border border-slate text-champagne text-sm font-bold">MG</span>
+        <div>
+          <p class="text-sm font-semibold text-ivory">Mahakaleshwar Pandurang Gaikwad</p>
+          <p class="text-xs text-silver">Designed with intention. Built with passion.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-silver hover:text-champagne transition-colors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-silver hover:text-champagne transition-colors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="mailto:gaikwadmahakaleshwar777@gmail.com" aria-label="Email" class="text-silver hover:text-champagne transition-colors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+      </div>
+      <p class="text-xs text-silver">© <span id="year"></span> Mahakaleshwar Pandurang Gaikwad</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 h-11 w-11 rounded-full border border-slate bg-graphite text-champagne hover:border-champagne hover:bg-champagne hover:text-obsidian transition-all duration-300 opacity-0 pointer-events-none">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </button>
+
+  <!-- ============ SITE SCRIPTS ============ -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+    function onScroll() {
+      if (window.scrollY > 24) {
+        navbar.style.background = 'rgba(16,17,19,0.85)';
+        navbar.style.backdropFilter = 'blur(20px)';
+        navbar.style.borderBottom = '1px solid rgba(48,49,54,0.6)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.backdropFilter = 'none';
+        navbar.style.borderBottom = 'none';
+      }
+      if (window.scrollY > 600) {
+        backToTop.style.opacity = '1';
+        backToTop.style.pointerEvents = 'auto';
+      } else {
+        backToTop.style.opacity = '0';
+        backToTop.style.pointerEvents = 'none';
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    let menuOpen = false;
+    const hamburger = '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+    const closeIcon = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
+    mobileToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.style.maxHeight = menuOpen ? '560px' : '0';
+      menuIcon.innerHTML = menuOpen ? closeIcon : hamburger;
+      mobileToggle.setAttribute('aria-expanded', menuOpen);
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.style.maxHeight = '0';
+        menuIcon.innerHTML = hamburger;
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const sections = ['home','about','skills','projects','funding','education','contact'];
+    const navLinks = document.querySelectorAll('.nav-link');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.dataset.section === entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       RESUME DOWNLOAD — builds a print-ready resume HTML and
+       triggers a PDF download via the browser's print-to-PDF.
+       Also offers a .txt fallback if the user is offline.
+       ============================================================ */
+    function downloadResume(e) {
+      e.preventDefault();
+
+      const resumeHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mahakaleshwar Pandurang Gaikwad — Resume</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    color: #1a1a1a;
+    background: #ffffff;
+    padding: 40px 50px;
+    line-height: 1.5;
+    font-size: 11pt;
+  }
+  header { border-bottom: 2px solid #C5A875; padding-bottom: 14px; margin-bottom: 18px; }
+  h1 { font-size: 22pt; font-weight: 700; letter-spacing: -0.5px; color: #101113; }
+  .tagline { font-size: 10pt; color: #666; margin-top: 4px; }
+  .contact { font-size: 9.5pt; color: #333; margin-top: 8px; }
+  .contact span { margin-right: 14px; }
+  h2 {
+    font-size: 11pt; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.2px; color: #C5A875;
+    margin: 18px 0 8px 0; padding-bottom: 4px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  p, li { font-size: 10.5pt; color: #222; }
+  ul { list-style: none; padding-left: 0; }
+  ul li { padding-left: 16px; position: relative; margin-bottom: 5px; }
+  ul li::before { content: "▹"; position: absolute; left: 0; color: #C5A875; font-weight: 700; }
+  .job-title { font-weight: 700; font-size: 11pt; color: #101113; }
+  .job-meta { font-size: 9.5pt; color: #666; margin-bottom: 6px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .skill-line { margin-bottom: 4px; font-size: 10.5pt; }
+  .skill-line strong { color: #101113; }
+  .edu-item { margin-bottom: 10px; }
+  .edu-item .row { margin-bottom: 2px; }
+  .edu-item .score { font-size: 9.5pt; color: #666; }
+  @media print {
+    body { padding: 20px 30px; }
+    @page { margin: 12mm; size: A4; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>MAHAKALESHWAR PANDURANG GAIKWAD</h1>
+    <div class="tagline">Python · Angular · IoT &amp; Assistive Technology</div>
+    <div class="contact">
+      <span>📍 Latur, Maharashtra</span>
+      <span>📞 9423440311</span>
+      <span>✉️ gaikwadmahakaleshwar777@gmail.com</span>
+    </div>
+  </header>
+
+  <h2>Profile</h2>
+  <p>B.Voc Computer Technology student with Python skills who turns ideas into working technology. As founder and team leader of Smart Vision Assist, led the building of a smart-glasses prototype for visually impaired people and earned ₹1,00,000 in sanctioned university start-up funding for it.</p>
+
+  <h2>Key Achievements</h2>
+  <ul>
+    <li>₹1,00,000 start-up funding sanctioned by Swami Ramanand Teerth Marathwada University (SRTMUN), Nanded</li>
+    <li>2nd rank, Innovators' Arena, Mahila BCA Mahavidyalaya, Latur</li>
+    <li>3rd rank, GenZ Innovators Carnival, university level</li>
+  </ul>
+
+  <h2>Project &amp; Start-up Experience</h2>
+  <div class="job-title">Smart Vision Assist: IoT-Based Navigation and Emergency Safety System for Visually Impaired People</div>
+  <div class="job-meta">Founder &amp; Team Leader · SRTMUN Innovation and Start-up Promotion Scheme · September 2026 – present</div>
+  <ul>
+    <li>Led a team to build a working prototype of smart glasses using a 12MP camera, NVIDIA Jetson Nano, and Snapdragon chipset</li>
+    <li>Integrated GPS sensor and speaker for obstacle alerts and real-time location announcements</li>
+    <li>Designed a glowing ring-light camera mount and onboard battery for all-day usability</li>
+    <li>Currently working with the university's start-up and business programme to develop it further</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <div class="skill-line"><strong>Programming:</strong> Python, Java, Kotlin</div>
+  <div class="skill-line"><strong>Web:</strong> HTML, CSS, JavaScript, Angular</div>
+  <div class="skill-line"><strong>Cyber Security:</strong> Ethical hacking</div>
+  <div class="skill-line"><strong>Hardware &amp; IoT:</strong> ESP32-CAM, ESP32 DevKit, Snapdragon chipset, NVIDIA Jetson Nano, GPS sensor, electronics, prototyping</div>
+  <div class="skill-line"><strong>Communication:</strong> Proofreading and editing, project presentation</div>
+
+  <h2>Certifications</h2>
+  <ul>
+    <li>Angular certification</li>
+    <li>Proof Reading and Editing, 30 hours (2 credits), Grade A, PM-USHA sponsored (Dec 2025 – Jan 2026)</li>
+  </ul>
+
+  <h2>Competitions &amp; Presentations</h2>
+  <ul>
+    <li>Anveshan 2026-27, university research convention: presented Neurosight (Oct 2026)</li>
+    <li>District Level Aavishkar 2026: research project, Engineering and Technology (Oct 2026)</li>
+    <li>SRTMUN Hackathon 2026: presented Smart Vision Assist (Aug 2026)</li>
+    <li>RSM-Hackathon-S-26, national level: presented Blind Assist (Mar 2026)</li>
+    <li>Innovators' Arena: 2nd rank, Prototype and Software Demo (Mar 2026)</li>
+    <li>GenZ Innovators Carnival: 3rd rank (Feb 2026)</li>
+  </ul>
+
+  <h2>Education</h2>
+  <div class="edu-item">
+    <div class="row"><strong>B.Voc (Computer Technology)</strong><span class="score">5th semester · Pursuing</span></div>
+    <div class="score">Rajarshi Shahu Mahavidyalaya, Latur</div>
+  </div>
+  <div class="edu-item">
+    <div class="row"><strong>HSC (Science, Electronics)</strong><span class="score">Feb 2024 · 47.50%</span></div>
+    <div class="score">Maharashtra State Board, Latur Division</div>
+  </div>
+  <div class="edu-item">
+    <div class="row"><strong>SSC</strong><span class="score">Mar 2022 · 75.60%</span></div>
+    <div class="score">Maharashtra State Board, Latur Division</div>
+  </div>
+</body>
+</html>`;
+
+      // Open a new window with the resume and trigger print-to-PDF
+      const win = window.open('', '_blank');
+      if (win) {
+        win.document.write(resumeHTML);
+        win.document.close();
+        // Give fonts/layout a moment, then open print dialog
+        setTimeout(() => {
+          win.focus();
+          win.print();
+        }, 600);
+      } else {
+        // Popup blocked → fallback: download as .html
+        const blob = new Blob([resumeHTML], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Mahakaleshwar_Pandurang_Gaikwad_Resume.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+  </script>
+
+  <!-- ============ THREE.JS 3D GLASSES ============ -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const container = document.getElementById('glasses-viewer');
+    if (!container) throw new Error('Viewer container not found');
+
+    // --- Scene ---
+    const scene = new THREE.Scene();
+    scene.background = null;
+
+    // --- Camera ---
+    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(0, 0.5, 4.6);
+
+    // --- Renderer ---
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    // --- Controls ---
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.enablePan = false;
+    controls.minDistance = 2.8;
+    controls.maxDistance = 6.5;
+    controls.minPolarAngle = Math.PI * 0.2;
+    controls.maxPolarAngle = Math.PI * 0.8;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.9;
+    controls.target.set(0, 0, 0);
+
+    let userInteracting = false;
+    controls.addEventListener('start', () => {
+      userInteracting = true;
+      controls.autoRotate = false;
+    });
+    controls.addEventListener('end', () => {
+      userInteracting = false;
+      setTimeout(() => {
+        if (!userInteracting) controls.autoRotate = true;
+      }, 4000);
+    });
+
+    // --- Lighting ---
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+
+    const keyLight = new THREE.DirectionalLight(0xfff2d6, 1.8);
+    keyLight.position.set(3, 5, 4);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xc5a875, 1.2);
+    rimLight.position.set(-4, 2, -3);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.PointLight(0x8899cc, 0.8, 20);
+    fillLight.position.set(0, -2, 3);
+    scene.add(fillLight);
+
+    const accentLight = new THREE.PointLight(0xc5a875, 0.9, 15);
+    accentLight.position.set(0, 1.5, -3);
+    scene.add(accentLight);
+
+    // --- Materials ---
+    const frameMat = new THREE.MeshStandardMaterial({
+      color: 0x1a1b1e,
+      roughness: 0.35,
+      metalness: 0.85,
+    });
+
+    const chromeMat = new THREE.MeshStandardMaterial({
+      color: 0xd7c29b,
+      roughness: 0.18,
+      metalness: 1.0,
+    });
+
+    const lensMat = new THREE.MeshPhysicalMaterial({
+      color: 0x223344,
+      roughness: 0.05,
+      metalness: 0.1,
+      transmission: 0.85,
+      thickness: 0.4,
+      transparent: true,
+      opacity: 0.55,
+      ior: 1.4,
+      clearcoat: 1,
+      clearcoatRoughness: 0.05,
+    });
+
+    const componentHighlightMat = (baseColor) =>
+      new THREE.MeshStandardMaterial({
+        color: baseColor,
+        roughness: 0.3,
+        metalness: 0.6,
+        emissive: 0x000000,
+      });
+
+    // --- Glasses group ---
+    const glasses = new THREE.Group();
+    scene.add(glasses);
+
+    const interactive = [];
+    function registerComponent(mesh, key) {
+      mesh.userData.componentKey = key;
+      interactive.push(mesh);
+    }
+
+    // ---- Build: Lens rims (rounded rectangles) ----
+    function makeRimGeo() {
+      const rimShape = new THREE.Shape();
+      const W = 1.05, H = 0.82, R = 0.22;
+      rimShape.moveTo(-W/2 + R, -H/2);
+      rimShape.lineTo(W/2 - R, -H/2);
+      rimShape.quadraticCurveTo(W/2, -H/2, W/2, -H/2 + R);
+      rimShape.lineTo(W/2, H/2 - R);
+      rimShape.quadraticCurveTo(W/2, H/2, W/2 - R, H/2);
+      rimShape.lineTo(-W/2 + R, H/2);
+      rimShape.quadraticCurveTo(-W/2, H/2, -W/2, H/2 - R);
+      rimShape.lineTo(-W/2, -H/2 + R);
+      rimShape.quadraticCurveTo(-W/2, -H/2, -W/2 + R, -H/2);
+
+      const holePath = new THREE.Path();
+      const iw = 0.9, ih = 0.68, ir = 0.16;
+      holePath.moveTo(-iw/2 + ir, -ih/2);
+      holePath.lineTo(iw/2 - ir, -ih/2);
+      holePath.quadraticCurveTo(iw/2, -ih/2, iw/2, -ih/2 + ir);
+      holePath.lineTo(iw/2, ih/2 - ir);
+      holePath.quadraticCurveTo(iw/2, ih/2, iw/2 - ir, ih/2);
+      holePath.lineTo(-iw/2 + ir, ih/2);
+      holePath.quadraticCurveTo(-iw/2, ih/2, -iw/2, ih/2 - ir);
+      holePath.lineTo(-iw/2, -ih/2 + ir);
+      holePath.quadraticCurveTo(-iw/2, -ih/2, -iw/2 + ir, -ih/2);
+      rimShape.holes.push(holePath);
+
+      return new THREE.ExtrudeGeometry(rimShape, {
+        depth: 0.06,
+        bevelEnabled: true,
+        bevelThickness: 0.02,
+        bevelSize: 0.02,
+        bevelSegments: 2,
+        curveSegments: 16,
+      });
+    }
+
+    const rimGeo = makeRimGeo();
+
+    const leftRim = new THREE.Mesh(rimGeo, frameMat);
+    leftRim.position.set(-0.65, 0, -0.03);
+    glasses.add(leftRim);
+    registerComponent(leftRim, 'frame');
+
+    const rightRim = new THREE.Mesh(rimGeo, frameMat);
+    rightRim.position.set(0.65, 0, -0.03);
+    glasses.add(rightRim);
+    registerComponent(rightRim, 'frame');
+
+    // ---- Lenses ----
+    const lensShape = new THREE.Shape();
+    const w = 0.95, h = 0.72, r = 0.18;
+    lensShape.moveTo(-w/2 + r, -h/2);
+    lensShape.lineTo(w/2 - r, -h/2);
+    lensShape.quadraticCurveTo(w/2, -h/2, w/2, -h/2 + r);
+    lensShape.lineTo(w/2, h/2 - r);
+    lensShape.quadraticCurveTo(w/2, h/2, w/2 - r, h/2);
+    lensShape.lineTo(-w/2 + r, h/2);
+    lensShape.quadraticCurveTo(-w/2, h/2, -w/2, h/2 - r);
+    lensShape.lineTo(-w/2, -h/2 + r);
+    lensShape.quadraticCurveTo(-w/2, -h/2, -w/2 + r, -h/2);
+
+    const lensGeo = new THREE.ExtrudeGeometry(lensShape, {
+      depth: 0.03,
+      bevelEnabled: true,
+      bevelThickness: 0.015,
+      bevelSize: 0.015,
+      bevelSegments: 3,
+      curveSegments: 16,
+    });
+
+    const leftLens = new THREE.Mesh(lensGeo, lensMat);
+    leftLens.position.set(-0.65, 0, 0);
+    glasses.add(leftLens);
+
+    const rightLens = new THREE.Mesh(lensGeo, lensMat);
+    rightLens.position.set(0.65, 0, 0);
+    glasses.add(rightLens);
+
+    // ---- Nose bridge ----
+    const bridgeGeo = new THREE.TorusGeometry(0.14, 0.045, 12, 24, Math.PI);
+    const bridge = new THREE.Mesh(bridgeGeo, frameMat);
+    bridge.rotation.z = Math.PI;
+    bridge.position.set(0, 0.28, 0);
+    glasses.add(bridge);
+    registerComponent(bridge, 'frame');
+
+    // ---- Temples (arms) ----
+    function makeTemple(side) {
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 1.15, 0.15, 0),
+        new THREE.Vector3(side * 1.55, 0.15, -0.4),
+        new THREE.Vector3(side * 1.65, 0.12, -1.1),
+        new THREE.Vector3(side * 1.55, 0.05, -1.7),
+      ]);
+      return new THREE.TubeGeometry(curve, 40, 0.045, 12, false);
+    }
+    const leftTemple = new THREE.Mesh(makeTemple(-1), frameMat);
+    glasses.add(leftTemple);
+    registerComponent(leftTemple, 'frame');
+
+    const rightTemple = new THREE.Mesh(makeTemple(1), frameMat);
+    glasses.add(rightTemple);
+    registerComponent(rightTemple, 'frame');
+
+    // Temple tips (champagne accents)
+    const tipGeo = new THREE.SphereGeometry(0.06, 12, 12);
+    const leftTip = new THREE.Mesh(tipGeo, chromeMat);
+    leftTip.position.set(-1.55, 0.05, -1.72);
+    glasses.add(leftTip);
+
+    const rightTip = new THREE.Mesh(tipGeo, chromeMat);
+    rightTip.position.set(1.55, 0.05, -1.72);
+    glasses.add(rightTip);
+
+    // ============================================================
+    // LEFT SIDE (viewer's left = -X): Snapdragon chip + Speaker
+    // ============================================================
+
+    // ---- Snapdragon chipset — on left temple, top-front ----
+    const snapGroup = new THREE.Group();
+    snapGroup.position.set(-1.32, 0.34, -0.30);
+
+    const snapBody = new THREE.Mesh(
+      new THREE.BoxGeometry(0.34, 0.14, 0.34),
+      componentHighlightMat(0x2a1a4a)
+    );
+    snapGroup.add(snapBody);
+    registerComponent(snapBody, 'snapdragon');
+
+    // Gold contact pins around the chip
+    for (let i = 0; i < 5; i++) {
+      const pin = new THREE.Mesh(
+        new THREE.BoxGeometry(0.03, 0.03, 0.06),
+        chromeMat
+      );
+      pin.position.set(-0.12 + i * 0.06, -0.09, 0.17);
+      snapGroup.add(pin);
+    }
+
+    // 5G ring accent (glowing champagne)
+    const snapRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.11, 0.018, 8, 28),
+      new THREE.MeshStandardMaterial({
+        color: 0xc5a875,
+        emissive: 0xc5a875,
+        emissiveIntensity: 0.6,
+        metalness: 1,
+        roughness: 0.2,
+      })
+    );
+    snapRing.rotation.x = Math.PI / 2;
+    snapRing.position.set(0, 0.11, 0);
+    snapGroup.add(snapRing);
+
+    glasses.add(snapGroup);
+
+    // ---- Speaker — on the chip side (left temple, front-lower) ----
+    const speakerGroup = new THREE.Group();
+    speakerGroup.position.set(-1.30, -0.05, -0.22);
+
+    const speakerBody = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.14, 0.09, 28),
+      componentHighlightMat(0x333333)
+    );
+    speakerBody.rotation.x = Math.PI / 2;
+    speakerGroup.add(speakerBody);
+    registerComponent(speakerBody, 'speaker');
+
+    // Grille rings
+    for (let i = 0; i < 3; i++) {
+      const gr = new THREE.Mesh(
+        new THREE.TorusGeometry(0.045 + i * 0.028, 0.008, 8, 28),
+        new THREE.MeshStandardMaterial({ color: 0x666666, metalness: 0.8, roughness: 0.4 })
+      );
+      gr.position.set(0, 0, 0.055);
+      speakerGroup.add(gr);
+    }
+
+    glasses.add(speakerGroup);
+
+    // ============================================================
+    // RIGHT SIDE (viewer's right = +X): Battery + GPS sensor
+    // ============================================================
+
+    // ---- Battery pack — on right temple, top ----
+    const batteryGroup = new THREE.Group();
+    batteryGroup.position.set(1.32, 0.34, -0.30);
+
+    // Battery body (rounded-ish box)
+    const batteryBody = new THREE.Mesh(
+      new THREE.BoxGeometry(0.44, 0.16, 0.30),
+      componentHighlightMat(0x1f3a2a)
+    );
+    batteryGroup.add(batteryBody);
+    registerComponent(batteryBody, 'battery');
+
+    // Battery terminals (gold caps at the end)
+    const term1 = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.025, 0.025, 0.06, 12),
+      chromeMat
+    );
+    term1.rotation.z = Math.PI / 2;
+    term1.position.set(0.24, 0.04, 0);
+    batteryGroup.add(term1);
+
+    const term2 = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.025, 0.025, 0.06, 12),
+      chromeMat
+    );
+    term2.rotation.z = Math.PI / 2;
+    term2.position.set(0.24, -0.04, 0);
+    batteryGroup.add(term2);
+
+    // Charge indicator (green LED dots)
+    for (let i = 0; i < 3; i++) {
+      const led = new THREE.Mesh(
+        new THREE.SphereGeometry(0.018, 10, 10),
+        new THREE.MeshStandardMaterial({
+          color: 0x66ff66,
+          emissive: 0x44cc44,
+          emissiveIntensity: 0.9,
+        })
+      );
+      led.position.set(-0.12 + i * 0.055, 0.085, 0.13);
+      batteryGroup.add(led);
+    }
+
+    glasses.add(batteryGroup);
+
+    // ---- GPS sensor — on the battery side (right temple, below battery) ----
+    const gpsGroup = new THREE.Group();
+    gpsGroup.position.set(1.36, 0.08, -0.55);
+
+    const gpsBody = new THREE.Mesh(
+      new THREE.BoxGeometry(0.26, 0.10, 0.20),
+      componentHighlightMat(0x2a3a5a)
+    );
+    gpsGroup.add(gpsBody);
+    registerComponent(gpsBody, 'gps');
+
+    // GPS antenna (small gold stub)
+    const ant = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.015, 0.015, 0.14, 8),
+      chromeMat
+    );
+    ant.position.set(0, 0.12, -0.05);
+    gpsGroup.add(ant);
+    const antTip = new THREE.Mesh(
+      new THREE.SphereGeometry(0.025, 10, 10),
+      new THREE.MeshStandardMaterial({
+        color: 0xc5a875,
+        emissive: 0xc5a875,
+        emissiveIntensity: 0.5,
+      })
+    );
+    antTip.position.set(0, 0.20, -0.05);
+    gpsGroup.add(antTip);
+
+    glasses.add(gpsGroup);
+
+    // ============================================================
+    // CAMERA — mounted on the front corner of the right rim, facing forward
+    // with a glowing ring light and "12MP" label.
+    // ============================================================
+    const cameraGroup = new THREE.Group();
+    // Front-right corner of the right lens (viewer's right = +X, front = +Z)
+    cameraGroup.position.set(1.10, 0.32, 0.08);
+
+    // Camera housing
+    const camBody = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.13, 0.13, 0.10, 28),
+      componentHighlightMat(0x111111)
+    );
+    camBody.rotation.x = Math.PI / 2;
+    cameraGroup.add(camBody);
+    registerComponent(camBody, 'camera');
+
+    // Lens element (dark glass)
+    const camLensElem = new THREE.Mesh(
+      new THREE.SphereGeometry(0.085, 24, 24),
+      new THREE.MeshPhysicalMaterial({
+        color: 0x050510,
+        roughness: 0.02,
+        metalness: 0.2,
+        transmission: 0.2,
+        clearcoat: 1,
+        clearcoatRoughness: 0.02,
+        emissive: 0x1a1a3a,
+        emissiveIntensity: 0.5,
+      })
+    );
+    camLensElem.position.set(0, 0, 0.065);
+    camLensElem.scale.set(1, 1, 0.5);
+    cameraGroup.add(camLensElem);
+
+    // Glowing ring light around the lens (champagne-gold glow)
+    const ringLight = new THREE.Mesh(
+      new THREE.TorusGeometry(0.105, 0.022, 12, 36),
+      new THREE.MeshStandardMaterial({
+        color: 0xffe9b8,
+        emissive: 0xc5a875,
+        emissiveIntensity: 2.2,
+        metalness: 0.6,
+        roughness: 0.2,
+      })
+    );
+    ringLight.position.set(0, 0, 0.055);
+    cameraGroup.add(ringLight);
+
+    // Extra soft glow halo (small translucent torus)
+    const ringHalo = new THREE.Mesh(
+      new THREE.TorusGeometry(0.128, 0.015, 12, 36),
+      new THREE.MeshBasicMaterial({
+        color: 0xc5a875,
+        transparent: true,
+        opacity: 0.35,
+      })
+    );
+    ringHalo.position.set(0, 0, 0.05);
+    cameraGroup.add(ringHalo);
+
+    // "12MP" text label using a canvas texture
+    function makeTextTexture(text) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 96;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 256, 96);
+      ctx.fillStyle = 'rgba(16,17,19,0.85)';
+      ctx.fillRect(0, 0, 256, 96);
+      ctx.strokeStyle = '#C5A875';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, 252, 92);
+      ctx.fillStyle = '#C5A875';
+      ctx.font = 'bold 52px Helvetica, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 128, 50);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    const labelTex = makeTextTexture('12MP');
+    const labelMat = new THREE.SpriteMaterial({
+      map: labelTex,
+      transparent: true,
+      depthTest: false,
+    });
+    const labelSprite = new THREE.Sprite(labelMat);
+    labelSprite.scale.set(0.32, 0.12, 1);
+    labelSprite.position.set(0, 0.22, 0.10);
+    cameraGroup.add(labelSprite);
+
+    glasses.add(cameraGroup);
+
+    // ---- Ambient particles ----
+    const particleGeo = new THREE.BufferGeometry();
+    const particleCount = 120;
+    const positions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 12;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 8;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+    }
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0xc5a875,
+      size: 0.02,
+      transparent: true,
+      opacity: 0.45,
+      depthWrite: false,
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    // ---- Component info data ----
+    const componentInfo = {
+      camera: {
+        title: '12MP Camera + Ring Light',
+        spec: '12 MEGAPIXELS · RING LIGHT',
+        desc: 'Mounted on the front corner of the glasses, facing forward. A 12MP camera captures the environment and feeds it to the Jetson Nano for real-time object detection. The glowing champagne ring light provides illumination for low-light scenes and acts as a visual status indicator.',
+      },
+      snapdragon: {
+        title: 'Snapdragon Chipset',
+        spec: 'MOBILE PROCESSOR',
+        desc: 'A low-power Snapdragon processor mounted on the left temple. It handles voice synthesis, connectivity, and system orchestration — keeping responses fast and battery life efficient.',
+      },
+      speaker: {
+        title: 'Audio Speaker',
+        spec: 'VOICE OUTPUT',
+        desc: 'Positioned on the same side as the Snapdragon chip. It delivers clear voice alerts — announcing obstacles, directions, and emergency warnings directly to the wearer in real time.',
+      },
+      battery: {
+        title: 'Onboard Battery',
+        spec: 'RECHARGEABLE · ALL-DAY',
+        desc: 'A compact rechargeable battery pack mounted on the right temple. It powers the camera, processor, sensors, and speaker, and includes LED charge indicators for quick status checks.',
+      },
+      gps: {
+        title: 'GPS Sensor',
+        spec: 'LOCATION TRACKING',
+        desc: 'Mounted on the battery side, this GPS module provides real-time location data. It enables emergency location sharing and turn-by-turn navigation announcements through the speaker.',
+      },
+      frame: {
+        title: 'Smart Frame',
+        spec: 'ERGONOMIC CHASSIS',
+        desc: 'An ergonomic, lightweight frame that houses all electronics. Designed for all-day comfort while keeping every module securely in place.',
+      },
+    };
+
+    // ---- Panel ----
+    const panel = document.getElementById('component-panel');
+    const panelTitle = document.getElementById('panel-title');
+    const panelSpec = document.getElementById('panel-spec');
+    const panelDesc = document.getElementById('panel-desc');
+    const closePanel = document.getElementById('close-panel');
+    let activeMesh = null;
+
+    function showPanel(key) {
+      const info = componentInfo[key];
+      if (!info) return;
+      panelTitle.textContent = info.title;
+      panelSpec.textContent = info.spec;
+      panelDesc.textContent = info.desc;
+      panel.classList.add('show');
+    }
+
+    function hidePanel() {
+      panel.classList.remove('show');
+      if (activeMesh) {
+        activeMesh.material.emissive.setHex(0x000000);
+        activeMesh.material.emissiveIntensity = 1;
+        activeMesh = null;
+      }
+    }
+
+    closePanel.addEventListener('click', hidePanel);
+
+    // ---- Raycaster ----
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let hovered = null;
+
+    function setPointerFromEvent(e) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      const clientX = e.clientX ?? (e.touches && e.touches[0].clientX);
+      const clientY = e.clientY ?? (e.touches && e.touches[0].clientY);
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    }
+
+    function pick(e) {
+      setPointerFromEvent(e);
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactive, false);
+      return hits.length > 0 ? hits[0].object : null;
+    }
+
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (e.buttons > 0) return;
+      const hit = pick(e);
+      if (hovered && hovered !== hit) {
+        if (hovered !== activeMesh) {
+          hovered.material.emissive.setHex(0x000000);
+          hovered.material.emissiveIntensity = 1;
+        }
+        hovered = null;
+      }
+      if (hit && hit !== hovered && hit !== activeMesh) {
+        hit.material.emissive.setHex(0x553a10);
+        hit.material.emissiveIntensity = 1;
+        hovered = hit;
+        renderer.domElement.style.cursor = 'pointer';
+      } else if (!hit) {
+        renderer.domElement.style.cursor = 'grab';
+      }
+    });
+
+    let pointerDownPos = { x: 0, y: 0 };
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - pointerDownPos.x;
+      const dy = e.clientY - pointerDownPos.y;
+      if (Math.hypot(dx, dy) > 6) return;
+
+      const hit = pick(e);
+      if (hit) {
+        const key = hit.userData.componentKey;
+        if (activeMesh && activeMesh !== hit) {
+          activeMesh.material.emissive.setHex(0x000000);
+          activeMesh.material.emissiveIntensity = 1;
+        }
+        activeMesh = hit;
+        hit.material.emissive.setHex(0xc5a875);
+        hit.material.emissiveIntensity = 0.7;
+        showPanel(key);
+      } else {
+        if (!panel.contains(e.target)) hidePanel();
+      }
+    });
+
+    panel.addEventListener('pointerdown', (e) => e.stopPropagation());
+
+    // ---- Resize ----
+    function resizeViewer() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', resizeViewer);
+    setTimeout(resizeViewer, 300);
+
+    // ---- Animation ----
+    let clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+
+      controls.update();
+
+      particles.rotation.y += dt * 0.03;
+
+      // Pulse the ring light (always)
+      const ringPulse = 0.7 + Math.sin(performance.now() * 0.004) * 0.5;
+      ringLight.material.emissiveIntensity = 1.8 + ringPulse * 0.8;
+      ringHalo.material.opacity = 0.25 + ringPulse * 0.15;
+
+      // Pulse active component
+      if (activeMesh) {
+        const pulse = 0.5 + Math.sin(performance.now() * 0.004) * 0.25;
+        activeMesh.material.emissiveIntensity = pulse;
+      }
+
+      // Subtle breathing
+      glasses.position.y = Math.sin(performance.now() * 0.001) * 0.02;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.__glassesViewer = { scene, camera, renderer, controls, glasses };
+  </script>
+</body>
+</html>
